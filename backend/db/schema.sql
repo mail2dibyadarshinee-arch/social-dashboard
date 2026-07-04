@@ -60,5 +60,6 @@ CREATE INDEX IF NOT EXISTS idx_posts_account_posted ON posts(account_id, posted_
 
 INSERT INTO platforms (name, display_name, color) VALUES
     ('twitter', 'Twitter / X', '#1DA1F2'),
-    ('instagram', 'Instagram', '#E1306C')
+    ('instagram', 'Instagram', '#E1306C'),
+    ('xquik', 'Xquik Import', '#111827')
 ON CONFLICT (name) DO NOTHING;

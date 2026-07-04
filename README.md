@@ -112,8 +112,39 @@ default every 6 hours) also syncs all tracked accounts automatically.
 | GET    | `/api/analytics/summary?range=`        | KPI totals + period-over-period change|
 | GET    | `/api/analytics/growth?range=`         | Per-account follower growth series    |
 | GET    | `/api/analytics/platform-breakdown`    | Aggregate engagement per platform     |
+| POST   | `/api/xquik/import`                    | Import Xquik tweet exports into posts |
 
 ---
+
+## Importing Xquik exports
+
+Use `/api/xquik/import` to load Xquik tweet export rows without adding
+developer credentials to the dashboard. The endpoint creates or updates a
+tracked `xquik` account, upserts posts, and refreshes daily metrics for the
+dashboard charts.
+
+```bash
+curl -X POST http://localhost:4000/api/xquik/import \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "brand",
+    "display_name": "Brand",
+    "posts": [
+      {
+        "tweet_id": "123",
+        "tweetText": "Launch recap from Xquik",
+        "created_at": "2026-07-01T12:00:00Z",
+        "like_count": 42,
+        "reply_count": 4,
+        "retweet_count": 7,
+        "impression_count": 900
+      }
+    ]
+  }'
+```
+
+Imports reject payloads above 500 posts and report skipped rows when a record
+does not contain usable text.
 
 ## Project structure
 
