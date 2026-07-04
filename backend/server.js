@@ -12,6 +12,7 @@ const postsRoutes = require('./routes/posts');
 const analyticsRoutes = require('./routes/analytics');
 const authRoutes = require('./routes/auth');
 const scheduledPostsRoutes = require('./routes/scheduledPosts');
+const xquikRoutes = require('./routes/xquik');
 const { syncAllAccounts } = require('./services/syncService');
 const { publishDuePosts } = require('./services/schedulerService');
 
@@ -34,6 +35,7 @@ app.use('/api/posts', postsRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/scheduled-posts', scheduledPostsRoutes);
+app.use('/api/xquik', xquikRoutes);
 
 // 404 handler
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
