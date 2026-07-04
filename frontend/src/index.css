@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-base: #F5F6F8;
+  --color-base-panel: #FFFFFF;
+  --color-base-border: #E3E6EB;
+  --color-base-hover: #EEF0F4;
+  --color-ink: #1A2233;
+  --color-ink-muted: #5C6880;
+  --color-ink-dim: #8592A6;
+  --color-signal: #D98A0E;
+  --color-signal-soft: rgba(217, 138, 14, 0.13);
+  --chart-grid: #E3E6EB;
+  --chart-tooltip-bg: #FFFFFF;
+  --chart-tooltip-border: #E3E6EB;
+  --chart-tooltip-shadow: 0 8px 24px -8px rgba(0,0,0,0.15);
+}
+
+html.dark {
+  --color-base: #0E1420;
+  --color-base-panel: #161D2B;
+  --color-base-border: #232B3D;
+  --color-base-hover: #1C2434;
+  --color-ink: #E8ECF1;
+  --color-ink-muted: #8592A6;
+  --color-ink-dim: #5C6880;
+  --color-signal: #F5A623;
+  --color-signal-soft: rgba(245, 166, 35, 0.2);
+  --chart-grid: #232B3D;
+  --chart-tooltip-bg: #161D2B;
+  --chart-tooltip-border: #232B3D;
+  --chart-tooltip-shadow: 0 8px 24px -8px rgba(0,0,0,0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--color-signal-soft);
+}
+
+/* thin scrollbars, theme-aware */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-base-border);
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.signal-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
