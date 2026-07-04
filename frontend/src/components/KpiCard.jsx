@@ -5,7 +5,7 @@ function formatCompact(n) {
   return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 }
 
-export default function KpiCard({ label, value, changePct, sparkline, suffix = '', accent = 'var(--color-signal)' }) {
+export default function KpiCard({ label, value, changePct, sparkline, suffix = '', accent = '#F5A623' }) {
   const isPositive = (changePct ?? 0) >= 0;
   return (
     <div className="rounded-xl border border-base-border bg-base-panel p-5 shadow-panel">

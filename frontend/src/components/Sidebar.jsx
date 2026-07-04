@@ -1,5 +1,4 @@
 import { NavLink } from 'react-router-dom';
-import ThemeToggle from './ThemeToggle.jsx';
 
 const navItems = [
   { to: '/', label: 'Overview', icon: GridIcon },
@@ -37,13 +36,10 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="mt-auto space-y-4">
-        <ThemeToggle />
-        <div className="px-2 text-xs text-ink-dim leading-relaxed">
-          <p className="uppercase tracking-wider text-ink-dim/80 mb-1">Data sources</p>
-          <p>Twitter / X &middot; Instagram</p>
-          <p className="mt-2">Falls back to sample data when no API keys are configured.</p>
-        </div>
+      <div className="mt-auto px-2 text-xs text-ink-dim leading-relaxed">
+        <p className="uppercase tracking-wider text-ink-dim/80 mb-1">Data sources</p>
+        <p>Twitter / X &middot; Instagram</p>
+        <p className="mt-2">Falls back to sample data when no API keys are configured.</p>
       </div>
     </aside>
   );

@@ -44,7 +44,7 @@ export default function Dashboard() {
             label="Total followers"
             value={summary?.total_followers}
             sparkline={followerSpark}
-            accent="var(--color-signal)"
+            accent="#F5A623"
           />
           <KpiCard
             label="Impressions"

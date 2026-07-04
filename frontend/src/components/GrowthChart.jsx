@@ -22,29 +22,29 @@ export default function GrowthChart({ series = [] }) {
 
   const colorFor = (username) => {
     const account = series.find((s) => s.username === username);
-    return account?.platform_color || 'var(--color-signal)';
+    return account?.platform_color || '#F5A623';
   };
 
   return (
     <div className="h-72">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={merged} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#232B3D" vertical={false} />
           <XAxis
             dataKey="date"
             tickFormatter={(d) => format(parseISO(d), 'MMM d')}
-            stroke="var(--color-ink-muted)"
+            stroke="#5C6880"
             tick={{ fontSize: 11, fontFamily: 'JetBrains Mono' }}
             minTickGap={30}
           />
           <YAxis
-            stroke="var(--color-ink-muted)"
+            stroke="#5C6880"
             tick={{ fontSize: 11, fontFamily: 'JetBrains Mono' }}
             tickFormatter={(v) => new Intl.NumberFormat('en', { notation: 'compact' }).format(v)}
             width={44}
           />
           <Tooltip
-            contentStyle={{ background: 'var(--chart-tooltip-bg)', border: '1px solid var(--chart-tooltip-border)', borderRadius: 8, fontSize: 12, boxShadow: 'var(--chart-tooltip-shadow)' }}
+            contentStyle={{ background: '#161D2B', border: '1px solid #232B3D', borderRadius: 8, fontSize: 12 }}
             labelFormatter={(d) => format(parseISO(d), 'MMM d, yyyy')}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />

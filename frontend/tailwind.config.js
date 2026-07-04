@@ -1,29 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
         base: {
-          DEFAULT: 'var(--color-base)',
-          panel: 'var(--color-base-panel)',
-          border: 'var(--color-base-border)',
-          hover: 'var(--color-base-hover)',
+          DEFAULT: '#0E1420',
+          panel: '#161D2B',
+          border: '#232B3D',
+          hover: '#1C2434',
         },
         ink: {
-          DEFAULT: 'var(--color-ink)',
-          muted: 'var(--color-ink-muted)',
-          dim: 'var(--color-ink-dim)',
+          DEFAULT: '#E8ECF1',
+          muted: '#8592A6',
+          dim: '#5C6880',
         },
         signal: {
-          DEFAULT: 'var(--color-signal)',
-          soft: 'var(--color-signal-soft)',
+          DEFAULT: '#F5A623',
+          soft: '#F5A62333',
         },
         twitter: '#1DA1F2',
-        instagram: '#D62976',
-        positive: '#22B573',
-        negative: '#E14F72',
+        instagram: '#E1306C',
+        positive: '#3DD68C',
+        negative: '#F0577A',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],
@@ -32,9 +31,6 @@ export default {
       },
       boxShadow: {
         panel: '0 1px 0 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.6)',
-      },
-      transitionProperty: {
-        theme: 'background-color, border-color, color, fill, stroke',
       },
     },
   },
