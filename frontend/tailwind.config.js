@@ -1,19 +1,20 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
         base: {
-          DEFAULT: '#0E1420',
-          panel: '#161D2B',
-          border: '#232B3D',
-          hover: '#1C2434',
+          DEFAULT: 'var(--color-base)',
+          panel: 'var(--color-base-panel)',
+          border: 'var(--color-base-border)',
+          hover: 'var(--color-base-hover)',
         },
         ink: {
-          DEFAULT: '#E8ECF1',
-          muted: '#8592A6',
-          dim: '#5C6880',
+          DEFAULT: 'var(--color-ink)',
+          muted: 'var(--color-ink-muted)',
+          dim: 'var(--color-ink-dim)',
         },
         signal: {
           DEFAULT: '#F5A623',

@@ -2,20 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-base: #F4F6F9;
+  --color-base-panel: #FFFFFF;
+  --color-base-border: #E1E6EE;
+  --color-base-hover: #EAEEF4;
+  --color-ink: #171B24;
+  --color-ink-muted: #566072;
+  --color-ink-dim: #8791A3;
+}
+
+.dark {
+  --color-base: #0E1420;
+  --color-base-panel: #161D2B;
+  --color-base-border: #232B3D;
+  --color-base-hover: #1C2434;
+  --color-ink: #E8ECF1;
+  --color-ink-muted: #8592A6;
+  --color-ink-dim: #5C6880;
+}
+
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
 }
-
 ::selection {
   background: #F5A62344;
 }
-
-/* thin scrollbars for the control-room feel */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -27,11 +43,9 @@ body {
   background: #232B3D;
   border-radius: 4px;
 }
-
 .tabular {
   font-variant-numeric: tabular-nums;
 }
-
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.85); }
@@ -39,7 +53,6 @@ body {
 .signal-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
-
 :focus-visible {
   outline: 2px solid #F5A623;
   outline-offset: 2px;
